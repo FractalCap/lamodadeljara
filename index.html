@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lamodadeljara | Lujo Consciente y Calzado Premium</title>
+    <meta name="description" content="Descubre la elegancia y confort en cada paso. Venta al mayor y detal de calzado premium.">
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        japandi: {
+                            bg: '#F9F8F6',
+                            text: '#2D2A26',
+                            light: '#EFECE6',
+                            border: '#E2DFD8'
+                        },
+                        brand: {
+                            black: '#000000',
+                            gold: '#D4AF37',
+                            goldLight: '#E8CA6A',
+                            goldDark: '#AA8822'
+                        },
+                        accent: {
+                            moss: '#556B52',
+                            ochre: '#C49755',
+                            indigo: '#2F3E46'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'slow-pan': 'panImage 30s linear infinite alternate',
+                    },
+                    keyframes: {
+                        panImage: {
+                            '0%': { transform: 'scale(1.05) translate(0, 0)' },
+                            '100%': { transform: 'scale(1.15) translate(-2%, -2%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* Base Styles & Typography */
+        body {
+            background-color: theme('colors.japandi.bg');
+            color: theme('colors.japandi.text');
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.japandi.bg'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.japandi.border'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.brand.gold'); }
+
+        /* Animation Classes (Intersection Observer) */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Date Picker Styling */
+        input[type="date"] {
+            position: relative;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Gold Gradient Text utility */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #E8CA6A 0%, #D4AF37 50%, #AA8822 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hamburger Menu Animations */
+        .hamburger-line { transition: all 0.4s ease-in-out; }
+        .menu-open .line-1 { transform: translateY(8px) rotate(45deg); }
+        .menu-open .line-2 { opacity: 0; }
+        .menu-open .line-3 { transform: translateY(-8px) rotate(-45deg); }
+        
+        /* Shimmer effect for buttons */
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg) translateY(-100%);
+            transition: transform 0.6s ease;
+        }
+        .shimmer-btn:hover::after {
+            transform: rotate(45deg) translateY(100%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- Header Container (Announcement + Navbar) -->
+    <div id="header-container" class="fixed w-full z-50 top-0 flex flex-col transition-all duration-500">
+        <!-- Announcement Bar -->
+        <div id="announcement-bar" class="w-full bg-brand-black text-white text-[10px] sm:text-xs uppercase tracking-[0.2em] text-center px-4 transition-all duration-500 overflow-hidden max-h-12 py-2 opacity-100 flex items-center justify-center gap-2">
+            <span class="text-brand-gold hidden sm:inline">✧</span> 
+            <span>Envíos de cortesía a nivel nacional en compras superiores a <span class="text-brand-gold font-bold tracking-widest">$150 USD</span></span> 
+            <span class="text-brand-gold hidden sm:inline">✧</span>
+        </div>
+
+        <!-- Navigation -->
+        <header id="navbar" class="w-full transition-all duration-500 py-4 px-6 md:px-12 bg-transparent text-white border-b border-transparent">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                
+                <!-- Desktop Menu (Left) -->
+                <nav class="hidden md:flex items-center space-x-8 flex-1">
+                    <a href="#colecciones" class="text-xs uppercase tracking-[0.15em] font-semibold hover:text-brand-gold transition-colors duration-300">Al por mayor</a>
+                    <a href="#colecciones" class="text-xs uppercase tracking-[0.15em] font-semibold hover:text-brand-gold transition-colors duration-300">Hombre</a>
+                    <a href="#colecciones" class="text-xs uppercase tracking-[0.15em] font-semibold hover:text-brand-gold transition-colors duration-300">Mujer</a>
+                </nav>
+
+                <!-- Logo (Center) -->
+                <a href="#" class="flex items-center justify-center group/logo relative z-50 flex-none mx-4">
+                    <div class="w-12 h-12 rounded-full border border-brand-gold bg-brand-black flex flex-col items-center justify-center relative shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-transform duration-500 group-hover/logo:scale-105">
+                        <!-- Crown Icon -->
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold absolute top-1.5"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                        <!-- JM Monogram -->
+                        <span class="font-serif text-lg font-bold text-gold-gradient tracking-tighter mt-3 group-hover/logo:text-white transition-colors duration-300">JM</span>
+                    </div>
+                    <div class="ml-3 hidden sm:flex flex-col justify-center text-left">
+                        <span id="nav-brand-name" class="font-serif font-bold text-lg tracking-wider uppercase transition-colors duration-300 text-white">lamodadeljara</span>
+                        <span class="text-[0.6rem] uppercase tracking-widest opacity-70">La Moda del Jara 984</span>
+                    </div>
+                </a>
+
+                <!-- Right Icons (Desktop) -->
+                <div class="hidden md:flex items-center justify-end space-x-6 flex-1">
+                    <button class="hover:text-brand-gold transition-colors duration-300 focus:outline-none">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button class="hover:text-brand-gold transition-colors duration-300 focus:outline-none">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+                    <button class="cart-toggle-btn hover:text-brand-gold transition-colors duration-300 relative focus:outline-none">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="cart-count-badge absolute -top-1.5 -right-2 bg-brand-gold text-brand-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center transition-all duration-300">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu & Cart Toggle -->
+                <div class="md:hidden flex items-center space-x-5 z-50">
+                    <button class="cart-toggle-btn hover:text-brand-gold transition-colors duration-300 relative focus:outline-none">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-current"></i>
+                        <span class="cart-count-badge absolute -top-1.5 -right-2 bg-brand-gold text-brand-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center transition-all duration-300">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none relative group">
+                        <span class="hamburger-line line-1 w-6 h-0.5 bg-current block group-hover:bg-brand-gold"></span>
+                        <span class="hamburger-line line-2 w-6 h-0.5 bg-current block group-hover:bg-brand-gold"></span>
+                        <span class="hamburger-line line-3 w-6 h-0.5 bg-current block group-hover:bg-brand-gold"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-japandi-bg z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center">
+        <nav class="flex flex-col space-y-8 text-center w-full px-6">
+            <a href="#colecciones" class="mobile-link text-2xl font-serif text-japandi-text hover:text-brand-gold transition-colors">Al por mayor</a>
+            <a href="#colecciones" class="mobile-link text-2xl font-serif text-japandi-text hover:text-brand-gold transition-colors">Colección Hombre</a>
+            <a href="#colecciones" class="mobile-link text-2xl font-serif text-japandi-text hover:text-brand-gold transition-colors">Colección Mujer</a>
+            <a href="#destacados" class="mobile-link text-2xl font-serif text-japandi-text hover:text-brand-gold transition-colors">Destacados</a>
+            <a href="#reserva" class="mobile-link mt-8 bg-brand-black text-white px-8 py-4 rounded-sm text-sm uppercase tracking-[0.2em] hover:bg-brand-gold transition-colors w-full max-w-xs mx-auto">Contacto & Ayuda</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- BLOCK 1: Hero Section -->
+        <section class="relative h-screen min-h-[700px] w-full overflow-hidden flex items-center justify-center pt-20">
+            <!-- Background Image with slow pan animation -->
+            <div class="absolute inset-0 z-0 bg-brand-black">
+                <!-- High-end Sneaker Image (Unsplash) -->
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=2000&auto=format&fit=crop" 
+                     alt="Sneakers premium de lujo" 
+                     class="w-full h-full object-cover opacity-70 animate-slow-pan object-center">
+                <!-- Gradient overlay for text legibility -->
+                <div class="absolute inset-0 bg-gradient-to-b from-brand-black/70 via-brand-black/30 to-brand-black/80"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center mt-10 fade-in-up">
+                <span class="text-brand-gold text-xs md:text-sm uppercase tracking-[0.3em] font-bold mb-4 block drop-shadow-md">Exclusividad · Calidad · Actitud</span>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-[1.05] mb-2 drop-shadow-2xl uppercase tracking-wider">
+                    Juan Murcia <span class="text-brand-gold">98</span>
+                </h1>
+                
+                <h2 class="text-3xl md:text-5xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-goldDark italic font-light mb-8 drop-shadow-md">
+                    La Moda del Jara 984
+                </h2>
+                
+                <div class="text-japandi-light text-sm md:text-base font-light mb-12 max-w-3xl mx-auto opacity-95 drop-shadow-md w-full">
+                    <p class="text-lg md:text-xl font-medium text-white mb-5 uppercase tracking-[0.2em]">Estilo que impone. Actitud que distingue.</p>
+                    <p class="mb-4 text-white/80 uppercase tracking-widest text-[10px] md:text-xs leading-loose">
+                        Calzado Premium <span class="mx-2 text-brand-gold">•</span> Ropa Exclusiva <span class="mx-2 text-brand-gold">•</span> Marcas Selectas <br>
+                        Tu Estilo, Tu Actitud <span class="mx-2 text-brand-gold">•</span> Tendencia Global <span class="mx-2 text-brand-gold">•</span> Moda de lujo a tu estilo
+                    </p>
+                    
+                    <!-- Cuadro de Información y Contacto de la Imagen -->
+                    <div class="mt-8 flex flex-col items-center justify-center gap-3 text-[10px] md:text-xs font-medium tracking-widest uppercase text-brand-gold border border-brand-gold/30 rounded-sm p-5 bg-brand-black/40 backdrop-blur-sm w-full max-w-2xl mx-auto">
+                        <div class="flex flex-col md:flex-row gap-4 md:gap-6 w-full justify-center">
+                            <span class="flex items-center justify-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Villavicencio, Meta - Colombia</span>
+                            <span class="hidden md:inline text-white/30">|</span>
+                            <span class="flex items-center justify-center gap-2"><i data-lucide="plane" class="w-4 h-4"></i> Envíos Internacionales y a EE.UU.</span>
+                        </div>
+                        <div class="w-full h-[1px] bg-brand-gold/20 my-3"></div>
+                        <div class="flex flex-wrap items-center justify-center gap-5 text-white/90">
+                            <span class="flex items-center gap-1.5 hover:text-brand-gold transition-colors cursor-pointer"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-gold"></i> 312 315 45 59</span>
+                            <span class="flex items-center gap-1.5 hover:text-brand-gold transition-colors cursor-pointer"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-gold"></i> 314 385 40 12</span>
+                            <span class="flex items-center gap-1.5 hover:text-brand-gold transition-colors cursor-pointer"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-gold"></i> 322 470 9577</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-5 justify-center items-center w-full sm:w-auto">
+                    <a href="#colecciones" class="w-full sm:w-auto bg-brand-gold text-brand-black px-12 py-4 rounded-sm text-xs md:text-sm uppercase tracking-[0.2em] font-bold hover:bg-white transition-all duration-300 shimmer-btn text-center shadow-[0_4px_20px_rgba(212,175,55,0.4)]">
+                        Comprar Ahora
+                    </a>
+                    <a href="#destacados" class="w-full sm:w-auto bg-transparent border border-white text-white px-12 py-4 rounded-sm text-xs md:text-sm uppercase tracking-[0.2em] font-bold hover:bg-white hover:text-brand-black transition-all duration-300 text-center">
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BLOCK 2: Trust & Social Proof (Movido aquí) -->
+        <section id="experiencias" class="py-24 px-6 bg-white relative overflow-hidden border-b border-japandi-border/40">
+             <!-- Decorative subtle blob -->
+             <div class="absolute bottom-0 left-0 w-96 h-96 bg-accent-ochre opacity-5 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+
+            <div class="max-w-6xl mx-auto fade-in-up">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-serif text-brand-black mb-4">Qué dicen nuestros clientes</h2>
+                        <p class="text-japandi-text/70 font-light max-w-lg">Experiencias reales de clientes y socios comerciales que han integrado nuestro lujo consciente en su caminar diario.</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-japandi-bg px-4 py-2 border border-japandi-border rounded-full shadow-sm">
+                        <span class="font-bold text-lg">4.9</span>
+                        <div class="flex">
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                        </div>
+                        <span class="text-xs text-japandi-text/60 ml-2">128 reseñas</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Review Card 1 -->
+                    <div class="bg-japandi-bg p-8 rounded-sm shadow-sm border border-japandi-border hover:shadow-md transition-shadow">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-indigo text-white flex items-center justify-center font-serif text-lg">A</div>
+                            <div class="ml-3">
+                                <h4 class="font-medium text-brand-black text-sm">Alejandro V.</h4>
+                                <span class="text-xs text-japandi-text/50">Local Guide · 14 reseñas</span>
+                            </div>
+                        </div>
+                        <div class="flex mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                        </div>
+                        <p class="italic text-japandi-text/80 font-light text-sm mb-4">
+                            "La calidad de las botas JM transformó el inventario de mi boutique. La atención al detalle es impecable y la comodidad es real. Mis clientes siempre regresan por este nivel de artesanía."
+                        </p>
+                        <span class="text-xs text-japandi-text/50">Hace 2 meses en Google</span>
+                    </div>
+
+                    <!-- Review Card 2 -->
+                    <div class="bg-japandi-bg p-8 rounded-sm shadow-sm border border-japandi-border hover:shadow-md transition-shadow">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold text-white flex items-center justify-center font-serif text-lg">C</div>
+                            <div class="ml-3">
+                                <h4 class="font-medium text-brand-black text-sm">Carolina M.</h4>
+                                <span class="text-xs text-japandi-text/50">3 reseñas</span>
+                            </div>
+                        </div>
+                        <div class="flex mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                        </div>
+                        <p class="italic text-japandi-text/80 font-light text-sm mb-4">
+                            "Compré mi primer par para la oficina y ahora no uso otra cosa. Es difícil encontrar un diseño tan limpio y minimalista que a la vez sea tan ridículamente cómodo. Vale cada centavo."
+                        </p>
+                        <span class="text-xs text-japandi-text/50">Hace 3 semanas en Google</span>
+                    </div>
+
+                    <!-- Review Card 3 -->
+                    <div class="bg-japandi-bg p-8 rounded-sm shadow-sm border border-japandi-border hover:shadow-md transition-shadow">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-accent-moss text-white flex items-center justify-center font-serif text-lg">M</div>
+                            <div class="ml-3">
+                                <h4 class="font-medium text-brand-black text-sm">Mateo R.</h4>
+                                <span class="text-xs text-japandi-text/50">Local Guide · 42 reseñas</span>
+                            </div>
+                        </div>
+                        <div class="flex mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-[#FBBC04] text-[#FBBC04]"></i>
+                            <i data-lucide="star" class="w-4 h-4 text-japandi-border"></i>
+                        </div>
+                        <p class="italic text-japandi-text/80 font-light text-sm mb-4">
+                            "Excelente proveedor mayorista. Los tiempos de entrega se cumplen a la perfección y el empaque premium eleva inmediatamente la percepción del producto en estantería. Muy recomendados."
+                        </p>
+                        <span class="text-xs text-japandi-text/50">Hace 1 mes en Google</span>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex justify-center">
+                    <a href="#" class="flex items-center gap-2 text-brand-black font-medium text-sm border-b border-brand-black pb-1 hover:text-brand-gold hover:border-brand-gold transition-colors">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        Ver todas las reseñas en Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 3: Colecciones Destacadas -->
+        <section id="destacados" class="py-24 md:py-32 px-6 bg-japandi-bg relative border-b border-japandi-border/40">
+            <!-- Decorative subtle blob -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-3xl md:text-5xl font-serif text-brand-black mb-4">Colecciones Destacadas</h2>
+                    <div class="w-16 h-[1px] bg-brand-gold mx-auto mb-6"></div>
+                    <p class="text-japandi-text/70 font-light max-w-2xl mx-auto text-sm md:text-base">Descubre las siluetas que definen la temporada. Diseño de vanguardia, confort absoluto y exclusividad en cada detalle de nuestras piezas.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
+                    <!-- Shoe 1 -->
+                    <div class="group fade-in-up">
+                        <div class="relative overflow-hidden bg-white aspect-[4/5] mb-6 flex items-center justify-center shadow-sm transition-shadow duration-500 hover:shadow-xl">
+                            <img src="https://i.imgur.com/tJ5OCp3.jpg" alt="Louis Vuitton Skate Sneaker" class="w-full h-full object-cover object-center transform transition-transform duration-700 group-hover:scale-105">
+                            
+                            <div class="absolute inset-0 bg-brand-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                                <button class="add-to-cart-btn bg-brand-gold text-brand-black px-6 py-3 rounded-sm text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-colors duration-300 transform translate-y-4 group-hover:translate-y-0 flex items-center gap-2 shadow-lg"
+                                        data-id="1" data-name="Louis Vuitton Skate Sneaker" data-price="1350" data-img="https://i.imgur.com/tJ5OCp3.jpg">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir al Carrito
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center px-2">
+                            <h3 class="font-serif text-xl text-brand-black mb-1">Louis Vuitton Skate Sneaker</h3>
+                            <p class="text-[10px] uppercase tracking-widest text-japandi-text/50 font-bold mb-2">Línea Minimal</p>
+                        </div>
+                    </div>
+
+                    <!-- Shoe 2 -->
+                    <div class="group fade-in-up" style="transition-delay: 100ms;">
+                        <div class="relative overflow-hidden bg-white aspect-[4/5] mb-6 flex items-center justify-center shadow-sm transition-shadow duration-500 hover:shadow-xl">
+                            <img src="https://i.imgur.com/0vnSsSR.jpg" alt="Louis Vuitton Trainer Maxi Sneaker" class="w-full h-full object-cover object-center transform transition-transform duration-700 group-hover:scale-105">
+                            
+                            <div class="absolute inset-0 bg-brand-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                                <button class="add-to-cart-btn bg-brand-gold text-brand-black px-6 py-3 rounded-sm text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-colors duration-300 transform translate-y-4 group-hover:translate-y-0 flex items-center gap-2 shadow-lg"
+                                        data-id="2" data-name="Louis Vuitton Trainer Maxi" data-price="1480" data-img="https://i.imgur.com/0vnSsSR.jpg">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir al Carrito
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center px-2">
+                            <h3 class="font-serif text-xl text-brand-black mb-1 leading-tight">Louis Vuitton Trainer Maxi Sneaker</h3>
+                            <p class="text-[10px] uppercase tracking-widest text-japandi-text/50 font-bold mt-1 mb-2">Edición Limitada</p>
+                        </div>
+                    </div>
+
+                    <!-- Shoe 3 -->
+                    <div class="group fade-in-up" style="transition-delay: 200ms;">
+                        <div class="relative overflow-hidden bg-white aspect-[4/5] mb-6 flex items-center justify-center shadow-sm transition-shadow duration-500 hover:shadow-xl">
+                            <img src="https://i.imgur.com/R7cB0BJ.jpg" alt="Louis Vuitton Trainer Sneaker" class="w-full h-full object-cover object-center transform transition-transform duration-700 group-hover:scale-105">
+                            
+                            <div class="absolute inset-0 bg-brand-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                                <button class="add-to-cart-btn bg-brand-gold text-brand-black px-6 py-3 rounded-sm text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-colors duration-300 transform translate-y-4 group-hover:translate-y-0 flex items-center gap-2 shadow-lg"
+                                        data-id="3" data-name="Louis Vuitton Trainer Sneaker" data-price="1290" data-img="https://i.imgur.com/R7cB0BJ.jpg">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir al Carrito
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center px-2">
+                            <h3 class="font-serif text-xl text-brand-black mb-1">Louis Vuitton Trainer Sneaker</h3>
+                            <p class="text-[10px] uppercase tracking-widest text-japandi-text/50 font-bold mb-2">Signature Series</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center fade-in-up">
+                    <a href="#colecciones" class="bg-brand-black text-white px-10 md:px-14 py-4 md:py-5 rounded-sm text-xs uppercase tracking-[0.2em] font-bold hover:bg-brand-gold hover:text-brand-black transition-all duration-300 shimmer-btn text-center shadow-lg">
+                        Ver catálogo completo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 5: Pasos para Comprar -->
+        <section id="pasos-compra" class="py-24 md:py-32 bg-brand-black text-white px-6 relative overflow-hidden border-b border-white/5">
+            <!-- Decorative subtle glow -->
+            <div class="absolute top-1/2 left-1/2 w-[800px] h-[800px] bg-brand-gold opacity-[0.03] rounded-full blur-[100px] transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto fade-in-up relative z-10">
+                <div class="text-center mb-20">
+                    <span class="text-brand-gold text-[10px] uppercase tracking-[0.3em] font-bold mb-4 block">Proceso de Adquisición</span>
+                    <h2 class="text-3xl md:text-5xl font-serif mb-6 text-white drop-shadow-md">Cómo Realizar tu Compra</h2>
+                    <div class="w-12 h-[1px] bg-brand-gold mx-auto mb-6"></div>
+                    <p class="text-white/60 font-light max-w-2xl mx-auto text-sm md:text-base">Una experiencia de compra diseñada para ser tan fluida y exclusiva como el calzado que estás a punto de adquirir.</p>
+                </div>
+
+                <!-- Grid de Pasos -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                    <!-- Línea conectora (Desktop) -->
+                    <div class="hidden md:block absolute top-8 left-[12%] w-[76%] h-[1px] bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent z-0"></div>
+
+                    <!-- Paso 1 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-brand-black border border-brand-gold/40 flex items-center justify-center font-serif text-2xl text-brand-gold mb-6 group-hover:bg-brand-gold group-hover:text-brand-black transition-all duration-500 shadow-[0_0_20px_rgba(212,175,55,0.1)] group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                            1
+                        </div>
+                        <h3 class="font-serif text-lg text-white mb-3 font-bold group-hover:text-brand-gold transition-colors">Explora y Elige</h3>
+                        <p class="font-sans text-sm font-light text-white/60 leading-relaxed px-2">Navega por nuestras colecciones y selecciona la silueta que defina tu estilo y actitud.</p>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 rounded-full bg-brand-black border border-brand-gold/40 flex items-center justify-center font-serif text-2xl text-brand-gold mb-6 group-hover:bg-brand-gold group-hover:text-brand-black transition-all duration-500 shadow-[0_0_20px_rgba(212,175,55,0.1)] group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                            2
+                        </div>
+                        <h3 class="font-serif text-lg text-white mb-3 font-bold group-hover:text-brand-gold transition-colors">Agrega al Carrito</h3>
+                        <p class="font-sans text-sm font-light text-white/60 leading-relaxed px-2">Define tu talla exacta, verifica los detalles y asegura tu par añadiéndolo a tu selección.</p>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 rounded-full bg-brand-black border border-brand-gold/40 flex items-center justify-center font-serif text-2xl text-brand-gold mb-6 group-hover:bg-brand-gold group-hover:text-brand-black transition-all duration-500 shadow-[0_0_20px_rgba(212,175,55,0.1)] group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                            3
+                        </div>
+                        <h3 class="font-serif text-lg text-white mb-3 font-bold group-hover:text-brand-gold transition-colors">Revisa tu Pedido</h3>
+                        <p class="font-sans text-sm font-light text-white/60 leading-relaxed px-2">Accede a tu carrito para confirmar las siluetas, cantidades y prepararte para el cierre.</p>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group" style="transition-delay: 300ms;">
+                        <div class="w-16 h-16 rounded-full bg-brand-black border border-brand-gold/40 flex items-center justify-center font-serif text-2xl text-brand-gold mb-6 group-hover:bg-brand-gold group-hover:text-brand-black transition-all duration-500 shadow-[0_0_20px_rgba(212,175,55,0.1)] group-hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                            4
+                        </div>
+                        <h3 class="font-serif text-lg text-white mb-3 font-bold group-hover:text-brand-gold transition-colors">Finaliza y Disfruta</h3>
+                        <p class="font-sans text-sm font-light text-white/60 leading-relaxed px-2">Completa tus datos de envío, elige tu método de pago seguro y prepárate para recibir lujo.</p>
+                    </div>
+                </div>
+
+                <!-- Security Banner Refinado -->
+                <div class="mt-20 border border-brand-gold/20 rounded-sm p-8 flex flex-col md:flex-row items-center justify-center gap-6 bg-gradient-to-r from-brand-black via-brand-gold/5 to-brand-black max-w-4xl mx-auto shadow-2xl relative overflow-hidden">
+                    <!-- Brillo sutil en el borde del banner -->
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent"></div>
+                    
+                    <div class="flex-shrink-0 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-10 h-10 text-brand-gold"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <p class="text-white/80 text-sm font-light leading-relaxed">
+                            En <span class="font-bold text-white tracking-wider font-serif">lamodadeljara</span>, tu inversión está protegida. Operamos bajo estrictos protocolos de <span class="text-brand-gold font-medium">seguridad 100% garantizada</span>, ofreciendo piezas de calidad premium con despachos asegurados a todo el país.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 6: Beneficios e Instagram Feed -->
+        <section id="comunidad" class="py-24 px-6 bg-white relative">
+            <div class="max-w-7xl mx-auto fade-in-up">
+                
+                <!-- Trust Badges (3 Íconos Superiores) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center mb-16 max-w-5xl mx-auto">
+                    <!-- Badge 1 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 rounded-full bg-japandi-bg flex items-center justify-center mb-4 transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-md border border-japandi-border">
+                            <i data-lucide="truck" class="w-7 h-7 text-brand-black transition-colors duration-300 group-hover:text-brand-gold stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-serif text-lg text-brand-black font-bold">Envíos a nivel Nacional</h3>
+                    </div>
+                    
+                    <!-- Badge 2 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 rounded-full bg-japandi-bg flex items-center justify-center mb-4 transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-md border border-japandi-border">
+                            <i data-lucide="hand-coins" class="w-7 h-7 text-brand-black transition-colors duration-300 group-hover:text-brand-gold stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-serif text-lg text-brand-black font-bold">Pago contra entrega Villavicencio</h3>
+                    </div>
+                    
+                    <!-- Badge 3 -->
+                    <div class="flex flex-col items-center group">
+                        <div class="w-16 h-16 rounded-full bg-japandi-bg flex items-center justify-center mb-4 transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-md border border-japandi-border">
+                            <i data-lucide="shopping-bag" class="w-7 h-7 text-brand-black transition-colors duration-300 group-hover:text-brand-gold stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-serif text-lg text-brand-black font-bold">Compras seguras</h3>
+                    </div>
+                </div>
+
+                <!-- Divisor Elegante -->
+                <div class="w-full flex items-center justify-center mb-16">
+                    <div class="h-[1px] bg-japandi-border/60 w-full max-w-[30%]"></div>
+                    <div class="mx-6 text-brand-gold flex gap-1 opacity-60">
+                        <div class="w-1.5 h-1.5 bg-brand-gold rotate-45"></div>
+                        <div class="w-1.5 h-1.5 bg-brand-gold rotate-45"></div>
+                        <div class="w-1.5 h-1.5 bg-brand-gold rotate-45"></div>
+                    </div>
+                    <div class="h-[1px] bg-japandi-border/60 w-full max-w-[30%]"></div>
+                </div>
+
+                <!-- Instagram Grid (Ajustado a formato vertical 9:16) -->
+                <div class="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-4 mb-12 max-w-6xl mx-auto">
+                    <!-- IG Post 1 -->
+                    <a href="#" class="group relative aspect-[9/16] bg-japandi-bg block overflow-hidden shadow-sm rounded-sm">
+                        <img src="https://i.imgur.com/dl7GBzt.jpg" alt="Sneaker en asfalto" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-brand-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <i data-lucide="layers" class="w-4 h-4 text-white absolute top-3 right-3 drop-shadow-md"></i>
+                    </a>
+                    
+                    <!-- IG Post 2 (Video) -->
+                    <a href="#" class="group relative aspect-[9/16] bg-japandi-bg block overflow-hidden shadow-sm rounded-sm">
+                        <img src="https://i.imgur.com/fIrj4d4.jpg" alt="Sneaker clásico" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-brand-black/20 group-hover:bg-brand-black/50 transition-colors duration-300 flex items-center justify-center">
+                            <i data-lucide="play" class="w-10 h-10 text-white opacity-90 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                    </a>
+
+                    <!-- IG Post 3 -->
+                    <a href="#" class="group relative aspect-[9/16] bg-japandi-bg block overflow-hidden shadow-sm rounded-sm">
+                        <img src="https://i.imgur.com/i9yjLoG.jpg" alt="Sneaker premium" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-brand-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <i data-lucide="layers" class="w-4 h-4 text-white absolute top-3 right-3 drop-shadow-md"></i>
+                    </a>
+
+                    <!-- IG Post 4 (Video) -->
+                    <a href="#" class="group relative aspect-[9/16] bg-japandi-bg block overflow-hidden shadow-sm rounded-sm">
+                        <img src="https://i.imgur.com/GjpQBPY.jpg" alt="Sneaker rojo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-brand-black/20 group-hover:bg-brand-black/50 transition-colors duration-300 flex items-center justify-center">
+                            <i data-lucide="play" class="w-10 h-10 text-white opacity-90 fill-white drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                        </div>
+                    </a>
+
+                    <!-- IG Post 5 -->
+                    <a href="#" class="group relative aspect-[9/16] bg-japandi-bg block overflow-hidden shadow-sm rounded-sm">
+                        <img src="https://i.imgur.com/RQL2cv6.jpg" alt="Sneaker oscuro" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-brand-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <i data-lucide="layers" class="w-4 h-4 text-white absolute top-3 right-3 drop-shadow-md"></i>
+                    </a>
+
+                    <!-- IG Post 6 -->
+                    <a href="#" class="group relative aspect-[9/16] bg-japandi-bg block overflow-hidden shadow-sm rounded-sm">
+                        <img src="https://i.imgur.com/haHl6mk.jpg" alt="Detalle sneaker" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-brand-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Botón Seguir -->
+                <div class="flex justify-center mt-12">
+                    <a href="https://instagram.com/lamodadeljara984" target="_blank" class="group flex items-center justify-center gap-3 bg-brand-black text-white px-10 py-4 rounded-sm text-xs md:text-sm uppercase tracking-[0.15em] font-bold border border-brand-gold/40 hover:bg-brand-gold hover:text-brand-black hover:border-brand-gold transition-all duration-500 shadow-lg hover:shadow-[0_4px_25px_rgba(212,175,55,0.35)]">
+                        <i data-lucide="instagram" class="w-5 h-5 transition-transform duration-500 group-hover:scale-110"></i>
+                        <span>Síguenos en Instagram</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BLOCK 7: Reinforcement (FAQ) -->
+        <section class="py-24 px-6 bg-white border-t border-japandi-bg">
+            <div class="max-w-3xl mx-auto fade-in-up">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-serif text-brand-black mb-4">Claridad Absoluta</h2>
+                    <p class="text-japandi-text/70 font-light">Respuestas a inquietudes comunes para una decisión en paz.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="border-b border-japandi-border">
+                        <button class="faq-btn w-full flex justify-between items-center py-5 text-left focus:outline-none group">
+                            <span class="font-serif text-lg text-brand-black group-hover:text-brand-gold transition-colors">¿Cuáles son los tiempos de envío para compras al detal?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-japandi-text/50 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <p class="pb-5 text-japandi-text/70 font-light text-sm leading-relaxed">
+                                Para mantener la calidad de nuestra logística, los envíos nacionales toman entre 3 a 5 días hábiles. Cada par se somete a una última inspección de calidad antes de ser embalado en nuestro empaque protector ecológico.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="border-b border-japandi-border">
+                        <button class="faq-btn w-full flex justify-between items-center py-5 text-left focus:outline-none group">
+                            <span class="font-serif text-lg text-brand-black group-hover:text-brand-gold transition-colors">¿Cómo funciona la garantía de confort de 30 días?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-japandi-text/50 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <p class="pb-5 text-japandi-text/70 font-light text-sm leading-relaxed">
+                                Creemos firmemente en nuestro diseño ergonómico. Si dentro de los primeros 30 días sientes que el calzado no aporta la comodidad prometida, puedes iniciar un proceso de devolución o cambio de talla sin costo adicional, siempre que el desgaste sea mínimo y de uso normal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="border-b border-japandi-border">
+                        <button class="faq-btn w-full flex justify-between items-center py-5 text-left focus:outline-none group">
+                            <span class="font-serif text-lg text-brand-black group-hover:text-brand-gold transition-colors">¿Qué requisitos necesito para comprar al por mayor?</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-japandi-text/50 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <p class="pb-5 text-japandi-text/70 font-light text-sm leading-relaxed">
+                                Solo requerimos un documento de registro comercial (RUT o equivalente) activo. El pedido inicial debe ser de mínimo 12 pares, los cuales pueden ser surtidos en tallas y modelos. Ofrecemos asesoría personalizada para seleccionar los estilos que mejor roten en su mercado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black text-white pt-24 pb-12 px-6 border-t border-brand-gold/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+            
+            <!-- Brand Column -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <!-- Logo inside footer -->
+                <div class="w-12 h-12 rounded-full border border-brand-gold bg-transparent flex flex-col items-center justify-center relative mb-4">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-gold absolute top-1.5"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                    <span class="font-serif text-base font-bold text-brand-gold tracking-tighter mt-2">JM</span>
+                </div>
+                <span class="font-serif text-xl tracking-widest uppercase mb-4 text-white">lamodadeljara</span>
+                <p class="text-white/60 text-sm font-light leading-relaxed mb-8 max-w-xs">
+                    Tu estilo, tu actitud. Calidad premium y exclusividad en cada paso. Distribuidores a nivel nacional de las siluetas más codiciadas.
+                </p>
+                <!-- Social Links -->
+                <div class="flex gap-6">
+                    <a href="https://instagram.com/lamodadeljara984" target="_blank" class="text-white/70 hover:text-brand-gold transition-colors duration-300">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-brand-gold transition-colors duration-300">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-brand-gold transition-colors duration-300">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <h4 class="font-serif text-lg mb-6 text-brand-gold">Catálogo</h4>
+                <ul class="space-y-4 text-sm font-light text-white/70">
+                    <li><a href="#colecciones" class="hover:text-brand-gold transition-colors flex items-center gap-2 justify-center md:justify-start"><span class="w-1 h-1 bg-brand-gold rounded-full opacity-0 hover:opacity-100 transition-opacity"></span> Ventas al por mayor</a></li>
+                    <li><a href="#colecciones" class="hover:text-brand-gold transition-colors flex items-center gap-2 justify-center md:justify-start"><span class="w-1 h-1 bg-brand-gold rounded-full opacity-0 hover:opacity-100 transition-opacity"></span> Colección Hombre</a></li>
+                    <li><a href="#colecciones" class="hover:text-brand-gold transition-colors flex items-center gap-2 justify-center md:justify-start"><span class="w-1 h-1 bg-brand-gold rounded-full opacity-0 hover:opacity-100 transition-opacity"></span> Colección Mujer</a></li>
+                    <li><a href="#destacados" class="hover:text-brand-gold transition-colors flex items-center gap-2 justify-center md:justify-start"><span class="w-1 h-1 bg-brand-gold rounded-full opacity-0 hover:opacity-100 transition-opacity"></span> Ediciones Limitadas</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Care -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <h4 class="font-serif text-lg mb-6 text-brand-gold">Atención al Cliente</h4>
+                <ul class="space-y-4 text-sm font-light text-white/70">
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Contáctanos</a></li>
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Envíos y Entregas</a></li>
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Cambios y Devoluciones</a></li>
+                    <li><a href="#" class="hover:text-brand-gold transition-colors">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <h4 class="font-serif text-lg mb-6 text-brand-gold">Acceso Exclusivo</h4>
+                <p class="text-sm font-light text-white/60 mb-6 leading-relaxed">
+                    Suscríbete a nuestro boletín para recibir acceso anticipado a nuevos lanzamientos y promociones reservadas.
+                </p>
+                <form class="w-full max-w-sm relative group">
+                    <input type="email" placeholder="Tu correo electrónico" class="w-full bg-transparent border-b border-white/30 pb-3 outline-none text-sm text-white placeholder:text-white/40 focus:border-brand-gold transition-colors font-light">
+                    <button type="button" class="absolute right-0 top-0 bottom-3 text-white/50 hover:text-brand-gold transition-colors flex items-center">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Sub-Footer (Legal Closure) -->
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-light tracking-wider text-white/40">
+            <div class="flex items-center gap-2">
+                <p>&copy; 2026 lamodadeljara. Todos los derechos reservados.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 uppercase">
+                <a href="#" class="hover:text-brand-gold transition-colors duration-300">Términos y Condiciones</a>
+                <a href="#" class="hover:text-brand-gold transition-colors duration-300">Aviso de Privacidad</a>
+            </div>
+
+            <!-- Trust / Payment snippet -->
+            <div class="flex items-center gap-3">
+                <span class="uppercase tracking-widest text-[10px] opacity-70">Pago Seguro</span>
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-gold"></i>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Cart Overlay & Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-black/40 z-[60] backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-japandi-bg z-[70] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] flex flex-col shadow-2xl border-l border-brand-gold/20">
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-japandi-border flex justify-between items-center bg-brand-black text-white">
+            <div class="flex items-center gap-3">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-gold"></i>
+                <h3 class="font-serif text-xl tracking-wider uppercase">Tu Selección</h3>
+            </div>
+            <button id="close-cart-btn" class="text-white hover:text-brand-gold transition-colors focus:outline-none">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Body (Items) -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+            <!-- Items injected via JS -->
+            <div id="empty-cart-msg" class="flex flex-col items-center justify-center h-full text-japandi-text/40 opacity-100 transition-opacity">
+                <i data-lucide="shopping-cart" class="w-12 h-12 mb-4 opacity-50"></i>
+                <p class="font-light tracking-wide">Tu carrito está vacío.</p>
+                <button id="start-shopping-btn" class="mt-6 border-b border-brand-gold text-brand-gold text-sm pb-1 hover:text-brand-black hover:border-brand-black transition-colors uppercase tracking-widest font-bold">Explorar Colecciones</button>
+            </div>
+        </div>
+        
+        <!-- Cart Footer (Checkout) -->
+        <div class="p-6 bg-white border-t border-japandi-border shadow-[0_-10px_20px_rgba(0,0,0,0.02)]">
+            <div class="flex justify-between items-end mb-6">
+                <span class="font-serif text-brand-black text-lg">Subtotal</span>
+                <div class="text-right">
+                    <span id="cart-total-price" class="font-bold text-2xl text-brand-black block">$0</span>
+                    <span class="text-[10px] text-japandi-text/50 uppercase tracking-widest">Impuestos y envío calculados al pago</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="w-full bg-brand-black text-white py-4 text-xs tracking-[0.2em] uppercase font-bold hover:bg-brand-gold hover:text-brand-black transition-all duration-300 flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-black disabled:hover:text-white" disabled>
+                Iniciar Compra <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Navbar Dynamic Scrolling Logic
+            const navbar = document.getElementById('navbar');
+            const brandName = document.getElementById('nav-brand-name');
+            const announcementBar = document.getElementById('announcement-bar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    // Ocultar suavemente la barra de anuncios
+                    if (announcementBar) {
+                        announcementBar.classList.remove('max-h-12', 'py-2', 'opacity-100');
+                        announcementBar.classList.add('max-h-0', 'py-0', 'opacity-0');
+                    }
+                    
+                    // Estilos de Navbar al hacer scroll (Fondo sólido, texto oscuro)
+                    navbar.classList.remove('bg-transparent', 'py-4', 'border-transparent');
+                    navbar.classList.add('bg-japandi-bg/95', 'backdrop-blur-xl', 'shadow-sm', 'py-2', 'border-japandi-border');
+                    navbar.classList.remove('text-white');
+                    navbar.classList.add('text-brand-black');
+                    
+                    if (brandName) {
+                        brandName.classList.remove('text-white');
+                        brandName.classList.add('text-brand-black');
+                    }
+                    
+                } else {
+                    // Mostrar la barra de anuncios en el tope
+                    if (announcementBar) {
+                        announcementBar.classList.remove('max-h-0', 'py-0', 'opacity-0');
+                        announcementBar.classList.add('max-h-12', 'py-2', 'opacity-100');
+                    }
+                    
+                    // Restaurar Navbar transparente original
+                    navbar.classList.add('bg-transparent', 'py-4', 'border-transparent');
+                    navbar.classList.remove('bg-japandi-bg/95', 'backdrop-blur-xl', 'shadow-sm', 'py-2', 'border-japandi-border');
+                    navbar.classList.add('text-white');
+                    navbar.classList.remove('text-brand-black');
+                    
+                    if (brandName) {
+                        brandName.classList.add('text-white');
+                        brandName.classList.remove('text-brand-black');
+                    }
+                }
+            });
+
+            // 2. Mobile Menu Logic (Hamburger to X)
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                mobileMenuBtn.classList.toggle('menu-open');
+                if (mobileMenuBtn.classList.contains('menu-open')) {
+                    mobileMenu.classList.remove('translate-x-full');
+                    mobileMenu.classList.add('translate-x-0');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                } else {
+                    mobileMenu.classList.add('translate-x-full');
+                    mobileMenu.classList.remove('translate-x-0');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // 3. Intersection Observer for Fade-in Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Stop observing once animated to save CPU
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // 4. FAQ Accordion Logic
+            const faqButtons = document.querySelectorAll('.faq-btn');
+            
+            faqButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const icon = button.querySelector('i');
+                    
+                    // Close all others
+                    faqButtons.forEach(otherBtn => {
+                        if (otherBtn !== button) {
+                            otherBtn.nextElementSibling.style.maxHeight = null;
+                            otherBtn.querySelector('i').style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Toggle current
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.style.transform = 'rotate(45deg)'; // turn plus into X
+                    }
+                });
+            });
+
+            // 5. Shopping Cart Logic (Lógica del Carrito de Compras)
+            // --------------------------------------------------------
+            const cartToggleBtns = document.querySelectorAll('.cart-toggle-btn');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartDrawer = document.getElementById('cart-drawer');
+            const startShoppingBtn = document.getElementById('start-shopping-btn');
+            const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMsg = document.getElementById('empty-cart-msg');
+            const cartTotalPriceEl = document.getElementById('cart-total-price');
+            const cartCountBadges = document.querySelectorAll('.cart-count-badge');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const toastContainer = document.getElementById('toast-container');
+
+            // Estado del carrito
+            let cart = [];
+
+            // Formateador de moneda
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0
+            });
+
+            // Abrir / Cerrar Carrito
+            function toggleCart() {
+                const isOpen = !cartDrawer.classList.contains('translate-x-full');
+                
+                if (isOpen) {
+                    cartDrawer.classList.add('translate-x-full');
+                    cartOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+                    cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+                    document.body.style.overflow = '';
+                } else {
+                    cartDrawer.classList.remove('translate-x-full');
+                    cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                    cartOverlay.classList.add('opacity-100', 'pointer-events-auto');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            cartToggleBtns.forEach(btn => btn.addEventListener('click', toggleCart));
+            closeCartBtn.addEventListener('click', toggleCart);
+            cartOverlay.addEventListener('click', toggleCart);
+            startShoppingBtn.addEventListener('click', () => {
+                toggleCart();
+                document.getElementById('destacados').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Sistema Elegante de Notificaciones (Toasts)
+            function showToast(message, type = 'success') {
+                const toast = document.createElement('div');
+                toast.className = `flex items-center gap-3 px-5 py-4 rounded-sm shadow-xl transform translate-y-10 opacity-0 transition-all duration-500 bg-white border-l-4 ${type === 'success' ? 'border-brand-gold' : 'border-red-500'}`;
+                
+                toast.innerHTML = `
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full ${type === 'success' ? 'bg-brand-gold/10 text-brand-gold' : 'bg-red-50 text-red-500'} flex items-center justify-center">
+                        <i data-lucide="${type === 'success' ? 'check' : 'info'}" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-japandi-text/50 font-bold mb-0.5">${type === 'success' ? 'Agregado al Carrito' : 'Notificación'}</p>
+                        <p class="text-sm font-serif text-brand-black leading-tight">${message}</p>
+                    </div>
+                `;
+                
+                toastContainer.appendChild(toast);
+                lucide.createIcons({ root: toast }); // Initialize icon inside toast
+
+                // Animate In
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-10', 'opacity-0');
+                    toast.classList.add('translate-y-0', 'opacity-100');
+                });
+
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-10', 'opacity-0');
+                    setTimeout(() => toast.remove(), 500);
+                }, 3000);
+            }
+
+            // Actualizar Interfaz del Carrito (Render)
+            function updateCartUI() {
+                // Actualizar contadores
+                const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+                cartCountBadges.forEach(badge => {
+                    badge.textContent = totalItems;
+                    // Animación de pop al actualizar
+                    badge.classList.add('scale-150');
+                    setTimeout(() => badge.classList.remove('scale-150'), 200);
+                });
+
+                // Actualizar total
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                cartTotalPriceEl.textContent = formatter.format(totalPrice);
+
+                // Estado vacío vs Lleno
+                if (cart.length === 0) {
+                    emptyCartMsg.style.display = 'flex';
+                    checkoutBtn.disabled = true;
+                    // Limpiar items existentes excepto el mensaje vacío
+                    Array.from(cartItemsContainer.children).forEach(child => {
+                        if (child.id !== 'empty-cart-msg') child.remove();
+                    });
+                } else {
+                    emptyCartMsg.style.display = 'none';
+                    checkoutBtn.disabled = false;
+                    
+                    // Re-renderizar lista
+                    Array.from(cartItemsContainer.children).forEach(child => {
+                        if (child.id !== 'empty-cart-msg') child.remove();
+                    });
+
+                    cart.forEach(item => {
+                        const itemEl = document.createElement('div');
+                        itemEl.className = 'flex gap-4 border-b border-japandi-border/50 pb-4 fade-in-up visible';
+                        itemEl.innerHTML = `
+                            <div class="w-20 h-20 bg-japandi-light flex-shrink-0 border border-japandi-border/30 rounded-sm overflow-hidden">
+                                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-serif text-brand-black text-sm leading-tight pr-4">${item.name}</h4>
+                                    <button class="remove-item-btn text-japandi-text/40 hover:text-red-500 transition-colors" data-id="${item.id}">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-xs text-japandi-text/60">Cant: ${item.qty}</span>
+                                    <span class="text-brand-gold font-bold text-sm tracking-wide">${formatter.format(item.price * item.qty)}</span>
+                                </div>
+                            </div>
+                        `;
+                        cartItemsContainer.appendChild(itemEl);
+                    });
+                    lucide.createIcons({ root: cartItemsContainer }); // Initialize icons in new items
+
+                    // Add Listeners to new remove buttons
+                    document.querySelectorAll('.remove-item-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const id = e.currentTarget.getAttribute('data-id');
+                            removeFromCart(id);
+                        });
+                    });
+                }
+            }
+
+            // Añadir al Carrito
+            function addToCart(product) {
+                const existingItem = cart.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.qty += 1;
+                } else {
+                    cart.push({ ...product, qty: 1 });
+                }
+                updateCartUI();
+                showToast(product.name, 'success');
+            }
+
+            // Eliminar del Carrito
+            function removeFromCart(id) {
+                cart = cart.filter(item => item.id !== id);
+                updateCartUI();
+            }
+
+            // Listeners para botones de "Añadir al Carrito"
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation(); // Prevenir abrir modal u otras acciones de la tarjeta
+                    const id = btn.getAttribute('data-id');
+                    const name = btn.getAttribute('data-name');
+                    const price = parseFloat(btn.getAttribute('data-price'));
+                    const img = btn.getAttribute('data-img');
+                    
+                    addToCart({ id, name, price, img });
+                });
+            });
+
+            // Botón Checkout (Simulación de redirección a WhatsApp para venta directa)
+            checkoutBtn.addEventListener('click', () => {
+                const message = "¡Hola La Moda del Jara! Me interesa concretar la compra de mi carrito.";
+                // En un caso real, esto armaría un link con los productos.
+                // url = `https://wa.me/573123154559?text=${encodeURIComponent(message)}`;
+                showToast('Redirigiendo a Pasarela de Pagos...', 'success');
+                setTimeout(() => {
+                    // Limpiamos carrito por simulación
+                    cart = [];
+                    updateCartUI();
+                    toggleCart();
+                }, 1500);
+            });
+
+            // Inicializar UI vacía
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
