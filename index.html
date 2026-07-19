@@ -270,7 +270,7 @@
 
         </section>
 
-        <!-- BLOCK 2: Trust & Social Proof (Movido aquí) -->
+        <!-- BLOCK 2: Trust & Social Proof -->
         <section id="experiencias" class="py-24 px-6 bg-white relative overflow-hidden border-b border-japandi-border/40">
              <!-- Decorative subtle blob -->
              <div class="absolute bottom-0 left-0 w-96 h-96 bg-accent-ochre opacity-5 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
@@ -625,57 +625,6 @@
 
             </div>
         </section>
-
-        <!-- BLOCK 7: Reinforcement (FAQ) -->
-        <section class="py-24 px-6 bg-white border-t border-japandi-bg">
-            <div class="max-w-3xl mx-auto fade-in-up">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-serif text-brand-black mb-4">Claridad Absoluta</h2>
-                    <p class="text-japandi-text/70 font-light">Respuestas a inquietudes comunes para una decisión en paz.</p>
-                </div>
-
-                <div class="space-y-4">
-                    <!-- FAQ Item 1 -->
-                    <div class="border-b border-japandi-border">
-                        <button class="faq-btn w-full flex justify-between items-center py-5 text-left focus:outline-none group">
-                            <span class="font-serif text-lg text-brand-black group-hover:text-brand-gold transition-colors">¿Cuáles son los tiempos de envío para compras al detal?</span>
-                            <i data-lucide="plus" class="w-5 h-5 text-japandi-text/50 transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                            <p class="pb-5 text-japandi-text/70 font-light text-sm leading-relaxed">
-                                Para mantener la calidad de nuestra logística, los envíos nacionales toman entre 3 a 5 días hábiles. Cada par se somete a una última inspección de calidad antes de ser embalado en nuestro empaque protector ecológico.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 2 -->
-                    <div class="border-b border-japandi-border">
-                        <button class="faq-btn w-full flex justify-between items-center py-5 text-left focus:outline-none group">
-                            <span class="font-serif text-lg text-brand-black group-hover:text-brand-gold transition-colors">¿Cómo funciona la garantía de confort de 30 días?</span>
-                            <i data-lucide="plus" class="w-5 h-5 text-japandi-text/50 transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                            <p class="pb-5 text-japandi-text/70 font-light text-sm leading-relaxed">
-                                Creemos firmemente en nuestro diseño ergonómico. Si dentro de los primeros 30 días sientes que el calzado no aporta la comodidad prometida, puedes iniciar un proceso de devolución o cambio de talla sin costo adicional, siempre que el desgaste sea mínimo y de uso normal.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 3 -->
-                    <div class="border-b border-japandi-border">
-                        <button class="faq-btn w-full flex justify-between items-center py-5 text-left focus:outline-none group">
-                            <span class="font-serif text-lg text-brand-black group-hover:text-brand-gold transition-colors">¿Qué requisitos necesito para comprar al por mayor?</span>
-                            <i data-lucide="plus" class="w-5 h-5 text-japandi-text/50 transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                            <p class="pb-5 text-japandi-text/70 font-light text-sm leading-relaxed">
-                                Solo requerimos un documento de registro comercial (RUT o equivalente) activo. El pedido inicial debe ser de mínimo 12 pares, los cuales pueden ser surtidos en tallas y modelos. Ofrecemos asesoría personalizada para seleccionar los estilos que mejor roten en su mercado.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- Footer -->
@@ -764,7 +713,6 @@
         </div>
     </footer>
 
-    
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
 
@@ -900,33 +848,6 @@
 
             document.querySelectorAll('.fade-in-up').forEach((el) => {
                 observer.observe(el);
-            });
-
-            // 4. FAQ Accordion Logic
-            const faqButtons = document.querySelectorAll('.faq-btn');
-            
-            faqButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const content = button.nextElementSibling;
-                    const icon = button.querySelector('i');
-                    
-                    // Close all others
-                    faqButtons.forEach(otherBtn => {
-                        if (otherBtn !== button) {
-                            otherBtn.nextElementSibling.style.maxHeight = null;
-                            otherBtn.querySelector('i').style.transform = 'rotate(0deg)';
-                        }
-                    });
-
-                    // Toggle current
-                    if (content.style.maxHeight) {
-                        content.style.maxHeight = null;
-                        icon.style.transform = 'rotate(0deg)';
-                    } else {
-                        content.style.maxHeight = content.scrollHeight + "px";
-                        icon.style.transform = 'rotate(45deg)'; // turn plus into X
-                    }
-                });
             });
 
             // 5. Shopping Cart Logic (Lógica del Carrito de Compras)
